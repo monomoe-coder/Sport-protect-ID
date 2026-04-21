@@ -1,0 +1,207 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+                url('https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=1920&q=80')
+                center/cover no-repeat fixed;
+    color: #333;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    color: red;
+    margin-bottom: 30px;
+    margin-top: 80px;
+    font-weight: 700;
+    font-size: 2.5em;
+}
+
+.subtitle {
+    text-align: center;
+    color: #120461;
+    font-size: 1.2em;
+    margin-bottom: 50px;
+    font-weight: 400;
+}
+
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 60px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    pointer-events: none;
+    width: 24px;
+    height: 24px;
+}
+
+#search {
+    width: 100%;
+    padding: 25px 70px 25px 70px;
+    font-size: 18px;
+    border: 3px solid #5a67d8;
+    border-radius: 50px;
+    background-color: white;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#search:focus {
+    border-color: #4c51bf;
+    box-shadow: 0 8px 20px rgba(90, 103, 216, 0.3);
+    transform: translateY(-2px);
+}
+
+#medList {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+}
+
+#medList li {
+    background: white;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+#medList li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+    border-color: #eaeaea;
+}
+
+#medList li strong {
+    display: block;
+    font-size: 1.1em;
+    color: blue;
+    margin-bottom: 4px;
+}
+
+#medList li small {
+    display: block;
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+/* Modale */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s ease;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-right: 40px;
+       text-align: center;
+}
+
+.modal-info {
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.modal-info strong {
+    color: #555;
+    display: inline-block;
+    min-width: 120px;
+}
+
+/* Style uniforme pour tous les champs de la modale */
+.modal-styled {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid #5a67d8;
+}
+
+.modal-styled strong {
+    color: #120461;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
